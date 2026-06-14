@@ -1,0 +1,69 @@
+Leanny Grullon Fortuna 2025-0211 
+LAB 1
+SO3 Onel Peregrino 
+COMANDOS
+
+Practica 2: Configuración de parametros de red.
+Comandos
+
+sudo nmcli con mod ens160 ipv4.method auto
+sudo nmcli con up ens160
+
+IP estática
+sudo nmcli con mod ens160 ipv4.addresses 10.0.0.50/24
+sudo nmcli con mod ens160 ipv4.gateway 10.0.0.1
+sudo nmcli con mod ens160 ipv4.method manual
+sudo nmcli con up ens160
+
+DNS de Google
+sudo nmcli con mod ens160 ipv4.dns "8.8.8.8 8.8.4.4"
+sudo nmcli con mod ens160 ipv4.ignore-auto-dns yes
+sudo nmcli con up ens160
+
+
+
+
+Practica 3: Gestion de Usuario y grupos
+Comandos
+
+sudo useradd grullon
+sudo passwd grullon
+sudo usermod -aG wheel grullon
+
+sudo groupadd guest
+sudo useradd invitado
+sudo passwd invitado
+sudo usermod -aG guest invitadocrear grupo
+sudo usermod -aG guest invitadocrear grupo
+
+Eliminar usuario y grupo 
+sudo userdel -r invitado
+sudo groupdel guest
+
+verificar
+groups invitado
+
+
+
+
+Practica 4: Gestion de Permisos de archivos
+
+mkdir materia
+cd materia
+touch estudiante.txt
+
+vi estudiante.txt
+
+chmod 700 estudiante.txt
+
+sudo groupadd materia
+sudo chown :materia estudiante.txt
+chmod 070 estudiante.txt
+
+chmod 770 estudiante.txt
+
+cd ..
+mkdir materia2
+cp materia/estudiante.txt materia3/
+
+rm -r materia
